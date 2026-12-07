@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="projects/queue-triage/QueueTriage.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="tests/QueueTriage.Checks/QueueTriage.Checks.csproj" />
+  </Folder>
+</Solution>

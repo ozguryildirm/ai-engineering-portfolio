@@ -1,0 +1,62 @@
+[
+  {
+    "id": "normal-flow",
+    "snapshot": { "ready": 12, "consumers": 3, "newDeadLetters": 0, "oldestReadySeconds": 10, "sampleAgeSeconds": 5 },
+    "expected": "monitor"
+  },
+  {
+    "id": "idle-queue",
+    "snapshot": { "ready": 0, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 0, "sampleAgeSeconds": 15 },
+    "expected": "monitor"
+  },
+  {
+    "id": "stalled-small",
+    "snapshot": { "ready": 12, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 65, "sampleAgeSeconds": 8 },
+    "expected": "inspect_consumers"
+  },
+  {
+    "id": "stalled-large",
+    "snapshot": { "ready": 450, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 700, "sampleAgeSeconds": 10 },
+    "expected": "inspect_consumers"
+  },
+  {
+    "id": "fresh-burst",
+    "snapshot": { "ready": 240, "consumers": 6, "newDeadLetters": 0, "oldestReadySeconds": 12, "sampleAgeSeconds": 5 },
+    "expected": "monitor"
+  },
+  {
+    "id": "old-backlog",
+    "snapshot": { "ready": 160, "consumers": 4, "newDeadLetters": 0, "oldestReadySeconds": 360, "sampleAgeSeconds": 6 },
+    "expected": "investigate_backlog"
+  },
+  {
+    "id": "old-small-queue",
+    "snapshot": { "ready": 6, "consumers": 2, "newDeadLetters": 0, "oldestReadySeconds": 450, "sampleAgeSeconds": 20 },
+    "expected": "investigate_backlog"
+  },
+  {
+    "id": "new-dead-letters",
+    "snapshot": { "ready": 5, "consumers": 3, "newDeadLetters": 3, "oldestReadySeconds": 10, "sampleAgeSeconds": 5 },
+    "expected": "inspect_dead_letters"
+  },
+  {
+    "id": "mixed-signals",
+    "snapshot": { "ready": 180, "consumers": 0, "newDeadLetters": 5, "oldestReadySeconds": 400, "sampleAgeSeconds": 7 },
+    "expected": "inspect_dead_letters"
+  },
+  {
+    "id": "partial-snapshot",
+    "snapshot": { "ready": 50, "consumers": null, "newDeadLetters": 0, "oldestReadySeconds": 60, "sampleAgeSeconds": 7 },
+    "expected": "request_review"
+  },
+  {
+    "id": "stale-sample",
+    "snapshot": { "ready": 180, "consumers": 0, "newDeadLetters": 4, "oldestReadySeconds": 500, "sampleAgeSeconds": 181 },
+    "expected": "request_review"
+  },
+  {
+    "id": "age-threshold",
+    "snapshot": { "ready": 100, "consumers": 2, "newDeadLetters": 0, "oldestReadySeconds": 300, "sampleAgeSeconds": 15 },
+    "expected": "investigate_backlog"
+  }
+]
