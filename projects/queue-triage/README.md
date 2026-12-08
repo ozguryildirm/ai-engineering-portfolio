@@ -1,6 +1,19 @@
 # Queue Triage Agent
 
-A .NET 10 command-line application for message queue operations. The `triage` command reads a queue snapshot and produces a JSON recommendation. The `eval` command scores a decision method against the same set of labeled snapshots.
+This project pairs a Python evaluator with a .NET 10 reference agent. The agent's `triage` command recommends an action for a queue snapshot. Its `eval` command records decisions over a labeled case set.
+
+## Evaluate a saved run with Python
+
+From the repository root, use Python 3.11 or later to verify the published run. The evaluator reads local JSON files with the standard library.
+
+~~~sh
+python projects/queue-triage/evaluate_run.py
+python projects/queue-triage/evaluate_run.py --case mixed-signals
+~~~
+
+The summary recomputes decision accuracy, execution errors and required handoffs. It also counts tool calls and retries. The median and nearest-rank 95th percentile cover all case durations, including timeouts. For `mixed-signals`, the trace shows the model read the snapshot and the runbook before returning `inspect_dead_letters`.
+
+You can pass the agent's raw `eval` JSON as the positional argument and an alternative label file via `--cases`. In an archived run the evaluator reads the full batch under `defaultRun.evaluation`, keeping warm-ups and single-case probes separate. An inconsistent label, trace or reported total exits with an error. [Python evaluator](evaluate_run.py) · [Archived run](results/qwen3-4b.json)
 
 ## Decision policy
 
