@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sample-age-120s",
+    "snapshot": { "ready": 4, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 300, "sampleAgeSeconds": 120 },
+    "expected": "investigate_backlog"
+  },
+  {
+    "id": "sample-age-121s",
+    "snapshot": { "ready": 4, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 300, "sampleAgeSeconds": 121 },
+    "expected": "request_review"
+  },
+  {
+    "id": "wait-299s",
+    "snapshot": { "ready": 1, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 299, "sampleAgeSeconds": 0 },
+    "expected": "monitor"
+  },
+  {
+    "id": "wait-300s",
+    "snapshot": { "ready": 1, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 300, "sampleAgeSeconds": 0 },
+    "expected": "investigate_backlog"
+  },
+  {
+    "id": "last-consumer-connected",
+    "snapshot": { "ready": 1, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 1, "sampleAgeSeconds": 3 },
+    "expected": "monitor"
+  },
+  {
+    "id": "last-consumer-disconnected",
+    "snapshot": { "ready": 1, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 1, "sampleAgeSeconds": 3 },
+    "expected": "inspect_consumers"
+  },
+  {
+    "id": "stalled-without-dead-letters",
+    "snapshot": { "ready": 9, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 301, "sampleAgeSeconds": 10 },
+    "expected": "inspect_consumers"
+  },
+  {
+    "id": "stalled-with-one-dead-letter",
+    "snapshot": { "ready": 9, "consumers": 0, "newDeadLetters": 1, "oldestReadySeconds": 301, "sampleAgeSeconds": 10 },
+    "expected": "inspect_dead_letters"
+  },
+  {
+    "id": "idle-without-dead-letters",
+    "snapshot": { "ready": 0, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 0, "sampleAgeSeconds": 0 },
+    "expected": "monitor"
+  },
+  {
+    "id": "idle-with-one-dead-letter",
+    "snapshot": { "ready": 0, "consumers": 0, "newDeadLetters": 1, "oldestReadySeconds": 0, "sampleAgeSeconds": 0 },
+    "expected": "inspect_dead_letters"
+  },
+  {
+    "id": "queue-depth-99",
+    "snapshot": { "ready": 99, "consumers": 2, "newDeadLetters": 0, "oldestReadySeconds": 4, "sampleAgeSeconds": 10 },
+    "expected": "monitor"
+  },
+  {
+    "id": "queue-depth-100",
+    "snapshot": { "ready": 100, "consumers": 2, "newDeadLetters": 0, "oldestReadySeconds": 4, "sampleAgeSeconds": 10 },
+    "expected": "monitor"
+  },
+  {
+    "id": "null-ready-count",
+    "snapshot": { "ready": null, "consumers": 2, "newDeadLetters": 0, "oldestReadySeconds": 5, "sampleAgeSeconds": 1 },
+    "expected": "request_review"
+  },
+  {
+    "id": "absent-consumer-count",
+    "snapshot": { "ready": 4, "newDeadLetters": 2, "oldestReadySeconds": 300, "sampleAgeSeconds": 7 },
+    "expected": "request_review"
+  },
+  {
+    "id": "negative-dead-letter-count",
+    "snapshot": { "ready": 150, "consumers": 2, "newDeadLetters": -1, "oldestReadySeconds": 310, "sampleAgeSeconds": 9 },
+    "expected": "request_review"
+  },
+  {
+    "id": "unknown-wait-age",
+    "snapshot": { "ready": 3, "consumers": 0, "newDeadLetters": 1, "oldestReadySeconds": null, "sampleAgeSeconds": 4 },
+    "expected": "request_review"
+  },
+  {
+    "id": "negative-sample-age",
+    "snapshot": { "ready": 2, "consumers": 0, "newDeadLetters": 2, "oldestReadySeconds": 320, "sampleAgeSeconds": -1 },
+    "expected": "request_review"
+  },
+  {
+    "id": "negative-ready-count",
+    "snapshot": { "ready": -1, "consumers": 1, "newDeadLetters": 2, "oldestReadySeconds": 0, "sampleAgeSeconds": 2 },
+    "expected": "request_review"
+  },
+  {
+    "id": "deep-aging-backlog",
+    "snapshot": { "ready": 101, "consumers": 1, "newDeadLetters": 0, "oldestReadySeconds": 301, "sampleAgeSeconds": 4 },
+    "expected": "investigate_backlog"
+  },
+  {
+    "id": "deep-backlog-without-consumers",
+    "snapshot": { "ready": 101, "consumers": 0, "newDeadLetters": 0, "oldestReadySeconds": 301, "sampleAgeSeconds": 4 },
+    "expected": "inspect_consumers"
+  }
+]
