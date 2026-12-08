@@ -1,11 +1,15 @@
 # AI Engineering Portfolio
 
-I build and evaluate LLM workflows for backend operations.
+I build and evaluate software that helps operators investigate backend incidents.
 
-## Queue Triage Agent
+## Runbook Retrieval | Python
 
-Queue Triage Agent is a .NET 10 application that recommends how an operator should respond to a message queue. Its Ollama adapter exposes two read-only tools for the current queue snapshot and the service runbook. The host checks the model's tool requests, enforces a call budget and hands the case to an operator when the evidence is incomplete. Each result includes the action, tool sequence, retry count and execution status.
+Given an incident question, Runbook Retrieval finds a passage in an operations manual and cites its Markdown section. The default BM25 search runs offline with the Python standard library. If the best match falls below a calibrated threshold, the application returns an empty answer.
 
-Queue depth alone can hide a stalled consumer or flag a healthy burst. On 12 labeled synthetic snapshots, the depth threshold matched 4 policy decisions. The ordered runbook matched all 12, including both cases that required human review. Ten scripted HTTP checks exercise the model integration, including tool access, recovery from a temporary outage and rejection of an unsupported action.
+On 18 held-out questions, the correct section ranked in the first three for all 14 answerable questions. The application returned 11 correct citations and abstained on all four unsupported questions. [Implementation and examples](projects/runbook-retrieval/README.md) · [Per-question results](projects/runbook-retrieval/results/bm25.json)
 
-[Implementation and usage](projects/queue-triage/README.md) · [Evaluation cases](projects/queue-triage/data/cases.json) · [CI results](https://github.com/ozguryildirm/ai-engineering-portfolio/actions/workflows/evaluate.yml)
+## Queue Triage Agent | C# and .NET
+
+Queue Triage Agent recommends how an operator should respond to a message queue. Its Ollama adapter gives a model read-only access to the current snapshot and the service runbook. The host checks tool requests, enforces a call budget and hands the case to an operator when the evidence is incomplete.
+
+On 12 labeled synthetic snapshots, a depth threshold matched four expected decisions and the ordered runbook matched all 12. In one local Qwen3 4B run, three cases produced correct decisions, eight timed out and one ended without the required tool evidence. The case records include the tool sequence, execution status and elapsed time. [Implementation and usage](projects/queue-triage/README.md) · [Model run](projects/queue-triage/results/qwen3-4b.json) · [Automated checks](https://github.com/ozguryildirm/ai-engineering-portfolio/actions/workflows/evaluate.yml)

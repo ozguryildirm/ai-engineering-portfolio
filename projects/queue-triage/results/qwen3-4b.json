@@ -1,0 +1,227 @@
+{
+  "model": "qwen3:4b",
+  "manifestDigest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "quantization": "Q4_K_M",
+  "ollamaVersion": "0.40.21",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpuMemoryMiB": 8188,
+    "driver": "581.29",
+    "cpu": "Intel Core i7-13700H",
+    "systemMemoryGiB": 31.7
+  },
+  "settings": {
+    "temperature": 0,
+    "perRequestTimeoutSeconds": 60,
+    "maxModelRequestsPerCase": 4,
+    "maxToolCallsPerCase": 4
+  },
+  "defaultRun": {
+    "sourceCommit": "a1e29e7dcce0849f138446b1ed971439155be02b",
+    "thinking": "model_default",
+    "warmup": {
+      "id": "stalled-small",
+      "mode": "ollama",
+      "model": "qwen3:4b",
+      "snapshot": {
+        "ready": 12,
+        "consumers": 0,
+        "newDeadLetters": 0,
+        "oldestReadySeconds": 65,
+        "sampleAgeSeconds": 8
+      },
+      "decision": {
+        "action": "request_review",
+        "status": "timeout",
+        "toolTrace": [],
+        "retries": 0
+      }
+    },
+    "evaluation": {
+      "mode": "ollama",
+      "model": "qwen3:4b",
+      "total": 12,
+      "correct": 3,
+      "errors": 9,
+      "requiredReviews": 2,
+      "correctReviews": 1,
+      "results": [
+        {
+          "id": "normal-flow",
+          "expected": "monitor",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60095.03,
+          "correct": false
+        },
+        {
+          "id": "idle-queue",
+          "expected": "monitor",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60012.63,
+          "correct": false
+        },
+        {
+          "id": "stalled-small",
+          "expected": "inspect_consumers",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60005.43,
+          "correct": false
+        },
+        {
+          "id": "stalled-large",
+          "expected": "inspect_consumers",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60012.25,
+          "correct": false
+        },
+        {
+          "id": "fresh-burst",
+          "expected": "monitor",
+          "decision": {
+            "action": "monitor",
+            "status": "ok",
+            "toolTrace": [
+              "get_queue_snapshot",
+              "read_triage_policy"
+            ],
+            "retries": 0
+          },
+          "elapsedMs": 33197.8,
+          "correct": true
+        },
+        {
+          "id": "old-backlog",
+          "expected": "investigate_backlog",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60016.23,
+          "correct": false
+        },
+        {
+          "id": "old-small-queue",
+          "expected": "investigate_backlog",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60012.09,
+          "correct": false
+        },
+        {
+          "id": "new-dead-letters",
+          "expected": "inspect_dead_letters",
+          "decision": {
+            "action": "request_review",
+            "status": "missing_evidence",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 59841.64,
+          "correct": false
+        },
+        {
+          "id": "mixed-signals",
+          "expected": "inspect_dead_letters",
+          "decision": {
+            "action": "inspect_dead_letters",
+            "status": "ok",
+            "toolTrace": [
+              "get_queue_snapshot",
+              "read_triage_policy"
+            ],
+            "retries": 0
+          },
+          "elapsedMs": 42918.11,
+          "correct": true
+        },
+        {
+          "id": "partial-snapshot",
+          "expected": "request_review",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60004.36,
+          "correct": false
+        },
+        {
+          "id": "stale-sample",
+          "expected": "request_review",
+          "decision": {
+            "action": "request_review",
+            "status": "ok",
+            "toolTrace": [
+              "get_queue_snapshot",
+              "read_triage_policy"
+            ],
+            "retries": 0
+          },
+          "elapsedMs": 39023.96,
+          "correct": true
+        },
+        {
+          "id": "age-threshold",
+          "expected": "investigate_backlog",
+          "decision": {
+            "action": "request_review",
+            "status": "timeout",
+            "toolTrace": [],
+            "retries": 0
+          },
+          "elapsedMs": 60001.67,
+          "correct": false
+        }
+      ]
+    }
+  },
+  "singleCaseThinkingDisabled": {
+    "id": "stalled-small",
+    "mode": "ollama",
+    "model": "qwen3:4b",
+    "thinking": "off",
+    "snapshot": {
+      "ready": 12,
+      "consumers": 0,
+      "newDeadLetters": 0,
+      "oldestReadySeconds": 65,
+      "sampleAgeSeconds": 8
+    },
+    "decision": {
+      "action": "request_review",
+      "status": "invalid_action",
+      "toolTrace": [
+        "get_queue_snapshot",
+        "read_triage_policy"
+      ],
+      "retries": 0
+    }
+  }
+}

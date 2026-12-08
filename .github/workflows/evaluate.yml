@@ -1,4 +1,4 @@
-name: Queue triage evaluation
+name: Portfolio evaluation
 
 on: [push, pull_request]
 
@@ -17,3 +17,26 @@ jobs:
         run: dotnet run --configuration Release --project tests/QueueTriage.Checks
       - name: Verify the runbook against the labeled cases
         run: dotnet run --configuration Release --project projects/queue-triage -- eval rules --check
+
+  runbook-retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check citations, abstention and embedding validation
+        run: python -m unittest discover -s projects/runbook-retrieval
+      - name: Reproduce the lexical evaluation
+        working-directory: projects/runbook-retrieval
+        run: |
+          python runbook.py eval > "$RUNNER_TEMP/bm25.json"
+          python - "$RUNNER_TEMP/bm25.json" <<'PY'
+          import json, math, sys
+          from pathlib import Path
+
+          actual = json.loads(Path(sys.argv[1]).read_text())
+          recorded = json.loads(Path("results/bm25.json").read_text())
+          if not math.isclose(actual.pop("cutoff"), recorded.pop("cutoff"), rel_tol=1e-12) or actual != recorded:
+              raise SystemExit("Lexical evaluation differs from the recorded result")
+          PY

@@ -1,0 +1,316 @@
+{
+  "method": "bm25",
+  "model": null,
+  "cutoff": 7.202381696842368,
+  "development": {
+    "answerable": 8,
+    "unanswerable": 4,
+    "recalled_at_3": 8,
+    "correct_citations": 7,
+    "correct_abstentions": 4,
+    "cases": [
+      {
+        "id": "dev-01",
+        "expected": "runbooks/consumers.md#no-connected-consumers",
+        "cited": "runbooks/consumers.md#no-connected-consumers",
+        "top_three": [
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/backlog.md#short-traffic-bursts",
+          "runbooks/publishers.md#unroutable-messages"
+        ]
+      },
+      {
+        "id": "dev-02",
+        "expected": "runbooks/backlog.md#old-ready-messages",
+        "cited": "runbooks/backlog.md#old-ready-messages",
+        "top_three": [
+          "runbooks/backlog.md#old-ready-messages",
+          "runbooks/backlog.md#short-traffic-bursts",
+          "runbooks/consumers.md#no-connected-consumers"
+        ]
+      },
+      {
+        "id": "dev-03",
+        "expected": "runbooks/dead-letters.md#replay-approval",
+        "cited": "runbooks/dead-letters.md#replay-approval",
+        "top_three": [
+          "runbooks/dead-letters.md#replay-approval",
+          "runbooks/delivery.md#acknowledgement-timeouts",
+          "runbooks/maintenance.md#resuming-delivery"
+        ]
+      },
+      {
+        "id": "dev-04",
+        "expected": "runbooks/telemetry.md#stale-samples",
+        "cited": null,
+        "top_three": [
+          "runbooks/telemetry.md#missing-fields",
+          "runbooks/telemetry.md#stale-samples",
+          "runbooks/backlog.md#old-ready-messages"
+        ]
+      },
+      {
+        "id": "dev-05",
+        "expected": "runbooks/publishers.md#unroutable-messages",
+        "cited": "runbooks/publishers.md#unroutable-messages",
+        "top_three": [
+          "runbooks/publishers.md#unroutable-messages",
+          "runbooks/publishers.md#slow-publisher-confirms",
+          "runbooks/backlog.md#old-ready-messages"
+        ]
+      },
+      {
+        "id": "dev-06",
+        "expected": "runbooks/delivery.md#acknowledgement-timeouts",
+        "cited": "runbooks/delivery.md#acknowledgement-timeouts",
+        "top_three": [
+          "runbooks/delivery.md#acknowledgement-timeouts",
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/publishers.md#slow-publisher-confirms"
+        ]
+      },
+      {
+        "id": "dev-07",
+        "expected": "runbooks/capacity.md#disk-alarms",
+        "cited": "runbooks/capacity.md#disk-alarms",
+        "top_three": [
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/backlog.md#short-traffic-bursts",
+          "runbooks/telemetry.md#missing-fields"
+        ]
+      },
+      {
+        "id": "dev-08",
+        "expected": "runbooks/maintenance.md#draining-a-worker",
+        "cited": "runbooks/maintenance.md#draining-a-worker",
+        "top_three": [
+          "runbooks/maintenance.md#draining-a-worker",
+          "runbooks/maintenance.md#resuming-delivery",
+          "runbooks/consumers.md#no-connected-consumers"
+        ]
+      },
+      {
+        "id": "dev-09",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/capacity.md#memory-alarms",
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/publishers.md#slow-publisher-confirms"
+        ]
+      },
+      {
+        "id": "dev-10",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/publishers.md#slow-publisher-confirms",
+          "runbooks/publishers.md#unroutable-messages",
+          "runbooks/consumers.md#no-connected-consumers"
+        ]
+      },
+      {
+        "id": "dev-11",
+        "expected": null,
+        "cited": null,
+        "top_three": []
+      },
+      {
+        "id": "dev-12",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/publishers.md#unroutable-messages",
+          "runbooks/backlog.md#old-ready-messages"
+        ]
+      }
+    ]
+  },
+  "held_out": {
+    "answerable": 14,
+    "unanswerable": 4,
+    "recalled_at_3": 14,
+    "correct_citations": 11,
+    "correct_abstentions": 4,
+    "cases": [
+      {
+        "id": "test-01",
+        "expected": "runbooks/consumers.md#no-connected-consumers",
+        "cited": "runbooks/consumers.md#no-connected-consumers",
+        "top_three": [
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/consumers.md#connected-workers-without-progress",
+          "runbooks/publishers.md#unroutable-messages"
+        ]
+      },
+      {
+        "id": "test-02",
+        "expected": "runbooks/consumers.md#connected-workers-without-progress",
+        "cited": null,
+        "top_three": [
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/consumers.md#connected-workers-without-progress",
+          "runbooks/dead-letters.md#replay-approval"
+        ]
+      },
+      {
+        "id": "test-03",
+        "expected": "runbooks/backlog.md#short-traffic-bursts",
+        "cited": "runbooks/backlog.md#short-traffic-bursts",
+        "top_three": [
+          "runbooks/backlog.md#short-traffic-bursts",
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/backlog.md#old-ready-messages"
+        ]
+      },
+      {
+        "id": "test-04",
+        "expected": "runbooks/backlog.md#old-ready-messages",
+        "cited": "runbooks/backlog.md#old-ready-messages",
+        "top_three": [
+          "runbooks/backlog.md#old-ready-messages",
+          "runbooks/telemetry.md#stale-samples",
+          "runbooks/maintenance.md#resuming-delivery"
+        ]
+      },
+      {
+        "id": "test-05",
+        "expected": "runbooks/dead-letters.md#new-dead-letters",
+        "cited": "runbooks/dead-letters.md#new-dead-letters",
+        "top_three": [
+          "runbooks/dead-letters.md#new-dead-letters",
+          "runbooks/dead-letters.md#replay-approval",
+          "runbooks/publishers.md#unroutable-messages"
+        ]
+      },
+      {
+        "id": "test-06",
+        "expected": "runbooks/dead-letters.md#replay-approval",
+        "cited": "runbooks/dead-letters.md#replay-approval",
+        "top_three": [
+          "runbooks/dead-letters.md#replay-approval",
+          "runbooks/publishers.md#unroutable-messages",
+          "runbooks/backlog.md#old-ready-messages"
+        ]
+      },
+      {
+        "id": "test-07",
+        "expected": "runbooks/telemetry.md#missing-fields",
+        "cited": null,
+        "top_three": [
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/telemetry.md#stale-samples",
+          "runbooks/telemetry.md#missing-fields"
+        ]
+      },
+      {
+        "id": "test-08",
+        "expected": "runbooks/publishers.md#slow-publisher-confirms",
+        "cited": "runbooks/publishers.md#slow-publisher-confirms",
+        "top_three": [
+          "runbooks/publishers.md#slow-publisher-confirms",
+          "runbooks/capacity.md#memory-alarms",
+          "runbooks/consumers.md#no-connected-consumers"
+        ]
+      },
+      {
+        "id": "test-09",
+        "expected": "runbooks/publishers.md#unroutable-messages",
+        "cited": "runbooks/publishers.md#unroutable-messages",
+        "top_three": [
+          "runbooks/publishers.md#unroutable-messages",
+          "runbooks/backlog.md#old-ready-messages",
+          "runbooks/consumers.md#connected-workers-without-progress"
+        ]
+      },
+      {
+        "id": "test-10",
+        "expected": "runbooks/delivery.md#repeated-deliveries",
+        "cited": "runbooks/delivery.md#repeated-deliveries",
+        "top_three": [
+          "runbooks/delivery.md#repeated-deliveries",
+          "runbooks/backlog.md#short-traffic-bursts",
+          "runbooks/dead-letters.md#replay-approval"
+        ]
+      },
+      {
+        "id": "test-11",
+        "expected": "runbooks/capacity.md#memory-alarms",
+        "cited": "runbooks/capacity.md#memory-alarms",
+        "top_three": [
+          "runbooks/capacity.md#memory-alarms",
+          "runbooks/delivery.md#acknowledgement-timeouts",
+          "runbooks/delivery.md#repeated-deliveries"
+        ]
+      },
+      {
+        "id": "test-12",
+        "expected": "runbooks/capacity.md#disk-alarms",
+        "cited": "runbooks/capacity.md#disk-alarms",
+        "top_three": [
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/telemetry.md#missing-fields",
+          "runbooks/telemetry.md#stale-samples"
+        ]
+      },
+      {
+        "id": "test-13",
+        "expected": "runbooks/maintenance.md#draining-a-worker",
+        "cited": null,
+        "top_three": [
+          "runbooks/maintenance.md#draining-a-worker",
+          "runbooks/consumers.md#connected-workers-without-progress"
+        ]
+      },
+      {
+        "id": "test-14",
+        "expected": "runbooks/maintenance.md#resuming-delivery",
+        "cited": "runbooks/maintenance.md#resuming-delivery",
+        "top_three": [
+          "runbooks/maintenance.md#resuming-delivery",
+          "runbooks/consumers.md#no-connected-consumers",
+          "runbooks/maintenance.md#draining-a-worker"
+        ]
+      },
+      {
+        "id": "test-15",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/telemetry.md#missing-fields",
+          "runbooks/capacity.md#memory-alarms"
+        ]
+      },
+      {
+        "id": "test-16",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/capacity.md#disk-alarms",
+          "runbooks/telemetry.md#missing-fields",
+          "runbooks/telemetry.md#stale-samples"
+        ]
+      },
+      {
+        "id": "test-17",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/backlog.md#short-traffic-bursts"
+        ]
+      },
+      {
+        "id": "test-18",
+        "expected": null,
+        "cited": null,
+        "top_three": [
+          "runbooks/publishers.md#slow-publisher-confirms",
+          "runbooks/telemetry.md#missing-fields",
+          "runbooks/publishers.md#unroutable-messages"
+        ]
+      }
+    ]
+  }
+}

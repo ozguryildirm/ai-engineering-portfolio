@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dev-01",
+    "question": "There are waiting messages and no connected consumers. What do I check first?",
+    "source": "runbooks/consumers.md#no-connected-consumers"
+  },
+  {
+    "id": "dev-02",
+    "question": "The oldest ready message has waited six minutes. Which rates should I compare?",
+    "source": "runbooks/backlog.md#old-ready-messages"
+  },
+  {
+    "id": "dev-03",
+    "question": "Who approves replay after a handler fix?",
+    "source": "runbooks/dead-letters.md#replay-approval"
+  },
+  {
+    "id": "dev-04",
+    "question": "Our metrics collector heartbeat stopped and the snapshot is three minutes old. Can we trust it?",
+    "source": "runbooks/telemetry.md#stale-samples"
+  },
+  {
+    "id": "dev-05",
+    "question": "A publisher got a return for an unroutable message. Which bindings matter?",
+    "source": "runbooks/publishers.md#unroutable-messages"
+  },
+  {
+    "id": "dev-06",
+    "question": "The broker closed a channel for an acknowledgement timeout. What timing should I inspect?",
+    "source": "runbooks/delivery.md#acknowledgement-timeouts"
+  },
+  {
+    "id": "dev-07",
+    "question": "Disk free space on the broker data volume is below its limit. What next?",
+    "source": "runbooks/capacity.md#disk-alarms"
+  },
+  {
+    "id": "dev-08",
+    "question": "How do we drain a worker ahead of a planned shutdown?",
+    "source": "runbooks/maintenance.md#draining-a-worker"
+  },
+  {
+    "id": "dev-09",
+    "question": "What is the monthly price of the managed broker?",
+    "source": null
+  },
+  {
+    "id": "dev-10",
+    "question": "How do I rotate the TLS certificate for the publisher connection?",
+    "source": null
+  },
+  {
+    "id": "dev-11",
+    "question": "Which region stores our quarterly billing records?",
+    "source": null
+  },
+  {
+    "id": "dev-12",
+    "question": "What retention period does the compliance team require for queue messages?",
+    "source": null
+  }
+]

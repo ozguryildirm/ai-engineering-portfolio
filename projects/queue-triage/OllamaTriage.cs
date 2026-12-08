@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace QueueTriage;
 
-public sealed class OllamaTriage(HttpClient client, string model, string runbook)
+public sealed class OllamaTriage(HttpClient client, string model, string runbook, bool disableThinking = false)
 {
     private const string SnapshotTool = "get_queue_snapshot";
     private const string RunbookTool = "read_triage_policy";
@@ -25,6 +25,14 @@ public sealed class OllamaTriage(HttpClient client, string model, string runbook
             new { role = "system", content = "You are a queue triage assistant. Read both tools, apply the first matching policy rule, and reply with exactly its recommendation code. Both tools take an empty argument object." },
             new { role = "user", content = "Triage the current queue sample." }
         ];
+        var payload = new Dictionary<string, object>
+        {
+            ["model"] = model, ["messages"] = messages, ["tools"] = Tools,
+            ["stream"] = false, ["options"] = new { temperature = 0 }
+        };
+        if (disableThinking)
+            payload["think"] = false;
+
         var toolTrace = new List<string>();
         var retries = 0;
         Decision Finish(string action, string status) => new(action, status, toolTrace.ToArray(), retries);
@@ -33,7 +41,6 @@ public sealed class OllamaTriage(HttpClient client, string model, string runbook
         {
             for (var request = 0; request < MaxRequests; request++)
             {
-                var payload = new { model, messages, tools = Tools, stream = false, options = new { temperature = 0 } };
                 using var response = await client.PostAsJsonAsync("api/chat", payload, cancellation);
                 if (response.StatusCode == HttpStatusCode.ServiceUnavailable && retries == 0 && request + 1 < MaxRequests)
                 {

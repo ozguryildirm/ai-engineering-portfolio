@@ -1,0 +1,92 @@
+[
+  {
+    "id": "test-01",
+    "question": "Work is waiting, but the queue has no subscribers. How do I find the missing workers?",
+    "source": "runbooks/consumers.md#no-connected-consumers"
+  },
+  {
+    "id": "test-02",
+    "question": "Replicas are online but nothing has been acknowledged for two samples. Where should I look?",
+    "source": "runbooks/consumers.md#connected-workers-without-progress"
+  },
+  {
+    "id": "test-03",
+    "question": "After a short traffic spike, ready depth jumped but young messages keep draining. Should I escalate?",
+    "source": "runbooks/backlog.md#short-traffic-bursts"
+  },
+  {
+    "id": "test-04",
+    "question": "Arrivals are outpacing completions and the oldest item is getting older. How do I investigate?",
+    "source": "runbooks/backlog.md#old-ready-messages"
+  },
+  {
+    "id": "test-05",
+    "question": "Which rejection details should I capture for a new dead-letter entry?",
+    "source": "runbooks/dead-letters.md#new-dead-letters"
+  },
+  {
+    "id": "test-06",
+    "question": "A fix is out for rejected messages. What do we verify before replaying a whole batch?",
+    "source": "runbooks/dead-letters.md#replay-approval"
+  },
+  {
+    "id": "test-07",
+    "question": "The sample has a null consumer count. Can I treat that as zero?",
+    "source": "runbooks/telemetry.md#missing-fields"
+  },
+  {
+    "id": "test-08",
+    "question": "Publishing waits for broker confirmation even though consumers acknowledge quickly. Which latency matters?",
+    "source": "runbooks/publishers.md#slow-publisher-confirms"
+  },
+  {
+    "id": "test-09",
+    "question": "A publish was accepted by the exchange but it never found a destination. What should match?",
+    "source": "runbooks/publishers.md#unroutable-messages"
+  },
+  {
+    "id": "test-10",
+    "question": "The same message ID came back after a disconnect. How do I check whether it already had a side effect?",
+    "source": "runbooks/delivery.md#repeated-deliveries"
+  },
+  {
+    "id": "test-11",
+    "question": "Publishing is blocked and resident memory is above the high watermark. What should I inspect?",
+    "source": "runbooks/capacity.md#memory-alarms"
+  },
+  {
+    "id": "test-12",
+    "question": "Our data volume is filling up. Who should review a change to retention settings?",
+    "source": "runbooks/capacity.md#disk-alarms"
+  },
+  {
+    "id": "test-13",
+    "question": "How do I take a replica down without interrupting in-flight handlers?",
+    "source": "runbooks/maintenance.md#draining-a-worker"
+  },
+  {
+    "id": "test-14",
+    "question": "Maintenance has finished. What should the first worker prove before all replicas return?",
+    "source": "runbooks/maintenance.md#resuming-delivery"
+  },
+  {
+    "id": "test-15",
+    "question": "How do I request a refund for excess broker storage charges?",
+    "source": null
+  },
+  {
+    "id": "test-16",
+    "question": "Which encryption algorithm protects messages at rest on the data volume?",
+    "source": null
+  },
+  {
+    "id": "test-17",
+    "question": "Who is on call for the next public holiday?",
+    "source": null
+  },
+  {
+    "id": "test-18",
+    "question": "What is the maximum payload size that a publisher may send to this broker?",
+    "source": null
+  }
+]

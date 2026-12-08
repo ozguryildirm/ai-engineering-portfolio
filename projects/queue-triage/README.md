@@ -19,12 +19,17 @@ The host accepts a final answer after both tools have supplied evidence and the 
 
 ## Evaluation
 
-| Deterministic method | Decisions matching the runbook | Required handoffs correctly identified |
+Twelve hand-labeled synthetic snapshots exercise sample validity, consumer availability, dead letters and waiting time. A decision earns credit when its execution status is `ok` and its action matches the expected label. A fallback caused by a runtime failure counts as an execution error, even when the expected decision is human review. [Labeled cases](data/cases.json)
+
+| Method | Matching decisions | Required handoffs correctly identified |
 | --- | ---: | ---: |
 | Depth threshold at 100 ready messages | 4 / 12 | 0 / 2 |
 | Ordered runbook rules | 12 / 12 | 2 / 2 |
+| Local Qwen3 4B, model-default thinking | 3 / 12 | 1 / 2 |
 
-The dataset contains 12 hand-labeled synthetic snapshots. A decision earns credit when its status is `ok` and its action matches the label. A service failure that returns `request_review` counts as an execution error, even when the case calls for review. Ten scripted HTTP checks cover the model protocol, including tool scoping, malformed responses, retry behavior and request limits. [Cases](data/cases.json) · [Protocol checks](../../tests/QueueTriage.Checks/Program.cs) · [CI workflow](../../.github/workflows/evaluate.yml)
+The recorded model run used Ollama 0.40.21, `qwen3:4b` (Q4_K_M) and an RTX 4070 Laptop GPU. The per-request timeout was 60 seconds. The `stalled-small` warm-up timed out before the batch. During the batch, eight cases timed out and one finished without the required tool evidence. The three successful cases were `fresh-burst`, `mixed-signals` and `stale-sample`. The measurements describe a single pass in dataset order, including startup effects. [Model digest, settings and per-case traces](results/qwen3-4b.json)
+
+In one separate `stalled-small` probe with `--no-think`, the model read both tools. Its final response fell outside the accepted action codes. The host recorded `invalid_action` and handed the case to an operator. Eleven scripted HTTP checks exercise the protocol, including evidence requirements, retry behavior, request limits and the thinking option. [Adapter checks](../../tests/QueueTriage.Checks/Program.cs) · [CI workflow](../../.github/workflows/evaluate.yml)
 
 ## Run locally
 
@@ -45,3 +50,5 @@ For local inference, start Ollama with a tool-capable model installed. Use its t
 dotnet run --project projects/queue-triage -- triage fresh-burst ollama qwen3:4b
 dotnet run --project projects/queue-triage -- eval ollama qwen3:4b
 ~~~
+
+The default CLI mode uses the ordered rules. On Ollama requests, `--no-think` sets `think` to `false`. Without that flag, Ollama uses the model's default thinking setting.

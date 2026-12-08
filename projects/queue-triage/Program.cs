@@ -4,8 +4,8 @@ using QueueTriage;
 
 const string usage = """
     Queue Triage
-      triage <case-id> [depth|rules|ollama <model>]
-      eval [depth|rules|ollama <model>] [--check]
+      triage <case-id> [depth|rules|ollama <model>] [--no-think]
+      eval [depth|rules|ollama <model>] [--no-think] [--check]
     """;
 if (args is [] or ["--help"])
 {
@@ -19,8 +19,10 @@ if (!evaluate && (args[0] != "triage" || args.Length < 2))
     Console.Error.WriteLine(usage);
     return 2;
 }
-bool check = evaluate && args[^1] == "--check";
-var options = args[(evaluate ? 1 : 2)..(check ? ^1 : ^0)];
+var arguments = args[(evaluate ? 1 : 2)..];
+bool check = arguments.Contains("--check");
+bool disableThinking = arguments.Contains("--no-think");
+var options = arguments.Where(arg => arg is not ("--check" or "--no-think")).ToArray();
 string? mode = options switch
 {
     [] or ["rules"] => "rules",
@@ -28,7 +30,7 @@ string? mode = options switch
     ["ollama", var name] when !string.IsNullOrWhiteSpace(name) => "ollama",
     _ => null
 };
-if (mode is null)
+if (mode is null || (check && !evaluate) || (disableThinking && mode != "ollama"))
 {
     Console.Error.WriteLine(usage);
     return 2;
@@ -49,7 +51,8 @@ using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = fa
     Timeout = TimeSpan.FromSeconds(60)
 };
 var model = mode == "ollama" ? options[1] : null;
-var agent = model is null ? null : new OllamaTriage(client, model, File.ReadAllText(Path.Combine(data, "runbook.md")));
+var thinking = model is null ? null : disableThinking ? "off" : "model_default";
+var agent = model is null ? null : new OllamaTriage(client, model, File.ReadAllText(Path.Combine(data, "runbook.md")), disableThinking);
 
 Task<Decision> Decide(QueueSnapshot sample) => mode switch
 {
@@ -67,7 +70,7 @@ if (!evaluate)
         return 2;
     }
     var decision = await Decide(item.Snapshot);
-    Console.WriteLine(JsonSerializer.Serialize(new { item.Id, mode, model, item.Snapshot, decision }, json));
+    Console.WriteLine(JsonSerializer.Serialize(new { item.Id, mode, model, thinking, item.Snapshot, decision }, json));
     return decision.Status == "ok" ? 0 : 1;
 }
 
@@ -83,7 +86,7 @@ var errors = results.Count(r => r.Decision.Status != "ok");
 var reviewCases = results.Where(r => r.Expected == Triage.Review).ToArray();
 Console.WriteLine(JsonSerializer.Serialize(new
 {
-    mode, model, total = results.Count, correct, errors,
+    mode, model, thinking, total = results.Count, correct, errors,
     requiredReviews = reviewCases.Length, correctReviews = reviewCases.Count(r => r.Correct), results
 }, json));
 return errors > 0 || (check && correct != results.Count) ? 1 : 0;
