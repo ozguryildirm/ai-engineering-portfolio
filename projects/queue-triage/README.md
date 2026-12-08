@@ -1,6 +1,27 @@
 # Queue Triage Agent
 
-This project pairs a Python evaluator with a .NET 10 reference agent. The agent's `triage` command recommends an action for a queue snapshot. Its `eval` command records decisions over a labeled case set.
+This project uses Python to evaluate queue triage policies and verify recorded model decisions. The .NET 10 reference agent supplies the live Ollama tool loop and the archived model run.
+
+## Compare triage policies in Python
+
+Given the same snapshot, a depth alarm considers the number of waiting messages. The ordered runbook also checks sample freshness, new dead letters, consumer availability and waiting time. The 20 synthetic boundary cases include one-second changes at the freshness and waiting-time cutoffs, competing signals and incomplete measurements. Both policies run offline with Python 3.11 or later and the standard library.
+
+| Policy | Matching decisions | Required handoffs correctly identified |
+| --- | ---: | ---: |
+| Depth alarm at 100 ready messages | 7 / 20 | 2 / 7 |
+| Ordered runbook | 20 / 20 | 7 / 7 |
+
+In `sample-age-120s` and `sample-age-121s`, four messages are waiting, one consumer is connected and the oldest message has waited 300 seconds. With a 120-second-old sample, the runbook recommends investigating the backlog. One second later the sample is stale, so the operator must review it. The depth alarm returns `monitor` for both. [Input snapshots and labels](data/policy-boundaries.json) · [Decisions for all 20 cases](results/policy-comparison.json)
+
+Run these commands from the repository root.
+
+~~~sh
+python projects/queue-triage/policy_baselines.py
+python projects/queue-triage/policy_baselines.py --case sample-age-120s
+python projects/queue-triage/policy_baselines.py --case sample-age-121s
+~~~
+
+To reproduce the two baselines on the original 12 model-evaluation inputs, pass `--cases projects/queue-triage/data/cases.json`. [Python implementation](policy_baselines.py)
 
 ## Evaluate a saved run with Python
 
@@ -32,7 +53,7 @@ The host accepts a final answer after both tools have supplied evidence and the 
 
 ## Evaluation
 
-Twelve hand-labeled synthetic snapshots exercise sample validity, consumer availability, dead letters and waiting time. A decision earns credit when its execution status is `ok` and its action matches the expected label. A fallback caused by a runtime failure counts as an execution error, even when the expected decision is human review. [Labeled cases](data/cases.json)
+The archived model evaluation uses the original 12 labeled synthetic snapshots. A decision earns credit when its execution status is `ok` and its action matches the expected label. A fallback caused by a runtime failure counts as an execution error, even when the expected decision is human review. [Labeled cases](data/cases.json)
 
 | Method | Matching decisions | Required handoffs correctly identified |
 | --- | ---: | ---: |

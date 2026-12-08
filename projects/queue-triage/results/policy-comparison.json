@@ -1,0 +1,136 @@
+{
+  "total": 20,
+  "requiredReviews": 7,
+  "methods": {
+    "depth": {
+      "correct": 7,
+      "correctReviews": 2
+    },
+    "rules": {
+      "correct": 20,
+      "correctReviews": 7
+    }
+  },
+  "results": [
+    {
+      "id": "sample-age-120s",
+      "expected": "investigate_backlog",
+      "depth": "monitor",
+      "rules": "investigate_backlog"
+    },
+    {
+      "id": "sample-age-121s",
+      "expected": "request_review",
+      "depth": "monitor",
+      "rules": "request_review"
+    },
+    {
+      "id": "wait-299s",
+      "expected": "monitor",
+      "depth": "monitor",
+      "rules": "monitor"
+    },
+    {
+      "id": "wait-300s",
+      "expected": "investigate_backlog",
+      "depth": "monitor",
+      "rules": "investigate_backlog"
+    },
+    {
+      "id": "last-consumer-connected",
+      "expected": "monitor",
+      "depth": "monitor",
+      "rules": "monitor"
+    },
+    {
+      "id": "last-consumer-disconnected",
+      "expected": "inspect_consumers",
+      "depth": "monitor",
+      "rules": "inspect_consumers"
+    },
+    {
+      "id": "stalled-without-dead-letters",
+      "expected": "inspect_consumers",
+      "depth": "monitor",
+      "rules": "inspect_consumers"
+    },
+    {
+      "id": "stalled-with-one-dead-letter",
+      "expected": "inspect_dead_letters",
+      "depth": "monitor",
+      "rules": "inspect_dead_letters"
+    },
+    {
+      "id": "idle-without-dead-letters",
+      "expected": "monitor",
+      "depth": "monitor",
+      "rules": "monitor"
+    },
+    {
+      "id": "idle-with-one-dead-letter",
+      "expected": "inspect_dead_letters",
+      "depth": "monitor",
+      "rules": "inspect_dead_letters"
+    },
+    {
+      "id": "queue-depth-99",
+      "expected": "monitor",
+      "depth": "monitor",
+      "rules": "monitor"
+    },
+    {
+      "id": "queue-depth-100",
+      "expected": "monitor",
+      "depth": "investigate_backlog",
+      "rules": "monitor"
+    },
+    {
+      "id": "null-ready-count",
+      "expected": "request_review",
+      "depth": "request_review",
+      "rules": "request_review"
+    },
+    {
+      "id": "absent-consumer-count",
+      "expected": "request_review",
+      "depth": "monitor",
+      "rules": "request_review"
+    },
+    {
+      "id": "negative-dead-letter-count",
+      "expected": "request_review",
+      "depth": "investigate_backlog",
+      "rules": "request_review"
+    },
+    {
+      "id": "unknown-wait-age",
+      "expected": "request_review",
+      "depth": "monitor",
+      "rules": "request_review"
+    },
+    {
+      "id": "negative-sample-age",
+      "expected": "request_review",
+      "depth": "monitor",
+      "rules": "request_review"
+    },
+    {
+      "id": "negative-ready-count",
+      "expected": "request_review",
+      "depth": "request_review",
+      "rules": "request_review"
+    },
+    {
+      "id": "deep-aging-backlog",
+      "expected": "investigate_backlog",
+      "depth": "investigate_backlog",
+      "rules": "investigate_backlog"
+    },
+    {
+      "id": "deep-backlog-without-consumers",
+      "expected": "inspect_consumers",
+      "depth": "investigate_backlog",
+      "rules": "inspect_consumers"
+    }
+  ]
+}
